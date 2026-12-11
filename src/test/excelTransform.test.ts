@@ -63,11 +63,10 @@ describe("excelTransform unit tests", () => {
 
     // Body (HTML) is at index 2 for the first row, should contain AIDA structure
     const bodyHtml = csvData[1][2];
-    expect(bodyHtml).toContain("REFERENCIA:");
-    expect(bodyHtml).toContain("P0109");
-    expect(bodyHtml).toContain("COMPOSICIÓN:");
-    expect(bodyHtml).toContain("Confeccionada en");
-    expect(bodyHtml).toContain("Disponible en catálogo");
+    expect(bodyHtml).toContain("<strong>REF:</strong> P0109");
+    expect(bodyHtml).toContain("<strong>Elaborado en:</strong> 100% ALGODÓN");
+    expect(bodyHtml).toContain("<strong>Colección:</strong>");
+    expect(bodyHtml).toContain("<strong>La Modelo usa una prenda talla:</strong> XL");
   });
 
   it("should detect DESCRIPCION and COMPOSICION DE TELA headers in raw Excel and generate AIDA", () => {
@@ -94,8 +93,8 @@ describe("excelTransform unit tests", () => {
     const csvData = transformToShopifyCSV(transformed, config);
     const bodyHtml = csvData[1][2];
     expect(bodyHtml).toContain("Jean Wide Leg Bota Ancha");
-    expect(bodyHtml).toContain("REF T22107053");
-    expect(bodyHtml).toContain("Confeccionada en 98% ALGODÓN 2% ELASTANO");
-    expect(bodyHtml).toContain("Talla S");
+    expect(bodyHtml).toContain("<strong>REF:</strong> T22107053");
+    expect(bodyHtml).toContain("<strong>Elaborado en:</strong> 98% ALGODÓN 2% ELASTANO");
+    expect(bodyHtml).toContain("<strong>La Modelo usa una prenda talla:</strong> S");
   });
 });

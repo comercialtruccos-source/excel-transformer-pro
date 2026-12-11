@@ -36,11 +36,10 @@ describe("shopifyTransform tests", () => {
     // Description column is index 2
     const description = shopifyCsv[1][2];
     expect(description).toContain("Jean Wide Leg Tiro Alto Pretina Asimétrica");
-    expect(description).toContain("REF T22107053");
-    expect(description).toContain("Confeccionada en 98% Algodón 2% Elastano");
-    expect(description).toContain("REFERENCIA:");
-    expect(description).toContain("COMPOSICIÓN:");
-    expect(description).toContain("COLECCIÓN:");
+    expect(description).toContain("<strong>REF:</strong> T22107053");
+    expect(description).toContain("<strong>Elaborado en:</strong> 98% Algodón 2% Elastano");
+    expect(description).toContain("<strong>Colección:</strong>");
+    expect(description).toContain("<strong>La Modelo usa una prenda talla:</strong> S");
   });
 
   it("should still generate valid AIDA when nombre or composicion are missing", () => {
@@ -70,9 +69,9 @@ describe("shopifyTransform tests", () => {
 
     const shopifyCsv = transformToShopifyFormat(variants, config);
     const description = shopifyCsv[1][2];
-    expect(description).toContain("REF B29107");
-    expect(description).toContain("REFERENCIA:");
-    expect(description).toContain("COMPOSICIÓN:");
-    expect(description).toContain("Disponible en catálogo");
+    expect(description).toContain("<strong>REF:</strong> B29107");
+    expect(description).toContain("<strong>Elaborado en:</strong> Tejido de alta calidad y confección superior");
+    expect(description).toContain("<strong>Colección:</strong>");
+    expect(description).toContain("<strong>La Modelo usa una prenda talla:</strong> S");
   });
 });
